@@ -52,3 +52,16 @@ h1{font-size:clamp(47px,6.65vw,99px);font-weight:900;line-height:1.12;letter-spa
 @media(max-width:600px){.direction-grid{grid-template-columns:1fr;gap:12px}.direction{min-height:0}.direction header{margin-bottom:14px}.direction header svg{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.badge-frame,.ornament,.direction{animation:none;transition:none}}
 .skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+
+.ridge{padding-top:32px}
+.ridge-frame{margin:0;aspect-ratio:1440/620;min-height:365px;position:relative;overflow:hidden;isolation:isolate;border:1px solid #694773;background:#141023}
+.ridge-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ridge-frame::after{position:absolute;z-index:1;inset:0;pointer-events:none;content:"";background:linear-gradient(85deg,#100919ed 0%,#100919b9 17%,#10091945 34%,transparent 62%),linear-gradient(0deg,#100919a0,transparent 30%)}
+.ridge figcaption{position:absolute;z-index:2;inset:auto auto 37px 37px;max-width:310px;color:var(--ink)}
+.ridge figcaption .index{margin-bottom:8px}
+.ridge figcaption h2{font-weight:850;font-size:clamp(32px,5vw,68px);margin-bottom:13px}
+.ridge figcaption p:last-child{font-size:14px;line-height:1.7;margin:0;color:#e8d4ef}
+@media(max-width:810px){.ridge{padding-top:24px}.ridge-frame{min-height:340px}.ridge-frame img{object-position:62% 50%}.ridge figcaption{inset:auto 20px 25px 22px}}
+@media(max-width:600px){.ridge{padding-top:20px}.ridge-frame{aspect-ratio:4/5;min-height:300px}.ridge-frame img{object-position:63% center}.ridge-frame::after{background:linear-gradient(0deg,#100919ed,transparent 53%)}nav{gap:11px}nav a{font-size:12px}.signature{gap:6px}}
+
+.ridge-frame{width:100%}
