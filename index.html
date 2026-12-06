@@ -11,7 +11,8 @@
 <link rel="icon" href="crown.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="sanctuary-detail.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preload" as="image" href="sanctuary-detail-mobile.webp" media="(max-width:600px)" fetchpriority="high">
-<link rel="stylesheet" href="style.37523160cd.css">
+<link rel="preload" href="taegu-pixel-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.bb1f8d5fea.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -25,7 +26,7 @@
 <div class="shell hero-inner">
 <div class="pitch">
 <p class="eyebrow"><span></span>独立游戏工作室</p>
-<h1 id="intro">每一次选择，<br><em>都写成故事。</em></h1>
+<h1 id="intro"><span class="title-float">每一次选择，<br><em>都写成故事。</em></span></h1>
 <p class="lead">我们做有选择、有后果的游戏。容易上手，但值得换一种走法再试一次。</p>
 <div class="hero-actions"><a class="button" href="#directions">探索创作方向 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2"/></svg></a>
 <div class="badge">
@@ -67,6 +68,34 @@
  pref.addEventListener('change', sync);
  sync();
  button.hidden = false;
+ const title = hero.querySelector('#intro');
+ const reset = () => {
+  title.style.removeProperty('--title-x');
+  title.style.removeProperty('--title-y');
+  title.style.removeProperty('--title-r');
+  title.removeAttribute('data-engaged');
+ };
+ let release;
+ title.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || hero.dataset.motion !== 'on') return;
+  const b = title.getBoundingClientRect();
+  const x = Math.max(-1, Math.min(1, 2*(e.clientX-b.left)/b.width-1));
+  const y = Math.max(-1, Math.min(1, 2*(e.clientY-b.top)/b.height-1));
+  title.style.setProperty('--title-x', (x*9).toFixed(2)+'px');
+  title.style.setProperty('--title-y', (y*5-8).toFixed(2)+'px');
+  title.style.setProperty('--title-r', (x*1.2).toFixed(2)+'deg');
+  title.dataset.engaged = 'true';
+ });
+ title.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch' || hero.dataset.motion !== 'on') return;
+  clearTimeout(release);
+  title.style.setProperty('--title-y', '-10px');
+  title.dataset.engaged = 'true';
+  release = setTimeout(reset, 580);
+ });
+ title.addEventListener('pointerleave', e => { if(e.pointerType !== 'touch') reset(); });
+ title.addEventListener('pointercancel', reset);
+ button.addEventListener('click', reset);
 })();
 </script>
 </body></html>
