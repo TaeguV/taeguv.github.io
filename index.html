@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="sanctuary-detail.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preload" as="image" href="sanctuary-detail-mobile.webp" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" href="taegu-pixel-site.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.bb1f8d5fea.css">
+<link rel="stylesheet" href="style.efe3694f1c.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -26,14 +26,14 @@
 <div class="shell hero-inner">
 <div class="pitch">
 <p class="eyebrow"><span></span>独立游戏工作室</p>
-<h1 id="intro"><span class="title-float">每一次选择，<br><em>都写成故事。</em></span></h1>
+<h1 id="intro" aria-label="每一次选择，都写成故事。"><span class="title-row" aria-hidden="true"><span class="title-glyph"><span>每</span></span><span class="title-glyph"><span>一</span></span><span class="title-glyph"><span>次</span></span><span class="title-glyph"><span>选</span></span><span class="title-glyph"><span>择</span></span><span class="title-glyph"><span>，</span></span></span><em class="title-row" aria-hidden="true"><span class="title-glyph"><span>都</span></span><span class="title-glyph"><span>写</span></span><span class="title-glyph"><span>成</span></span><span class="title-glyph"><span>故</span></span><span class="title-glyph"><span>事</span></span><span class="title-glyph"><span>。</span></span></em></h1>
 <p class="lead">我们做有选择、有后果的游戏。容易上手，但值得换一种走法再试一次。</p>
 <div class="hero-actions"><a class="button" href="#directions">探索创作方向 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2"/></svg></a>
 <div class="badge">
 <svg class="ornament star1" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M12 0h4v10h2v2h10v4H18v2h-2v10h-4V18h-2v-2H0v-4h10v-2h2z"/></svg>
 <svg class="ornament star2" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M12 0h4v10h2v2h10v4H18v2h-2v10h-4V18h-2v-2H0v-4h10v-2h2z"/></svg>
 <div class="badge-frame"><img width="512" height="512" src="taegu-games.png" fetchpriority="high" alt="泰古游戏的像素徽章：戴皇冠的紫色 T，旁边是一只游戏手柄"></div>
-</div></div></div></div><div class="shell hero-note"><span>泰古游戏</span><span>策略 · 角色扮演 · 竞技</span><button type="button" class="motion-toggle" hidden>播放动效</button></div></section>
+</div></div></div></div><div class="shell hero-note"><span>泰古游戏</span><span>策略 · 角色扮演 · 竞技</span></div></section>
 <section class="games shell" id="directions" aria-labelledby="works">
 <div class="section-head"><div><p class="index"><span>01</span> / DESIGN</p><h2 id="works">创作方向</h2></div><p>先讲我们想做什么，作品等准备好再见。</p></div>
 <div class="direction-grid">
@@ -56,46 +56,30 @@
 <script>
 (() => {
  const hero = document.querySelector('.hero');
- const button = hero.querySelector('.motion-toggle');
  const pref = matchMedia('(prefers-reduced-motion: reduce)');
- let manual = null;
- const sync = () => {
-  const on = manual ?? !pref.matches;
-  hero.dataset.motion = on ? 'on' : 'off';
-  button.textContent = on ? '暂停动效' : '播放动效';
+ const title = hero.querySelector('#intro');
+ let activeGlyph = null, resetTimer;
+ const reset = () => {
+  if (activeGlyph) activeGlyph.removeAttribute('data-tapped');
+  activeGlyph = null;
  };
- button.addEventListener('click', () => { manual = hero.dataset.motion !== 'on'; sync(); });
+ const sync = () => {
+  hero.dataset.motion = pref.matches ? 'off' : 'on';
+  if(pref.matches) reset();
+ };
  pref.addEventListener('change', sync);
  sync();
- button.hidden = false;
- const title = hero.querySelector('#intro');
- const reset = () => {
-  title.style.removeProperty('--title-x');
-  title.style.removeProperty('--title-y');
-  title.style.removeProperty('--title-r');
-  title.removeAttribute('data-engaged');
- };
- let release;
- title.addEventListener('pointermove', e => {
-  if (e.pointerType === 'touch' || hero.dataset.motion !== 'on') return;
-  const b = title.getBoundingClientRect();
-  const x = Math.max(-1, Math.min(1, 2*(e.clientX-b.left)/b.width-1));
-  const y = Math.max(-1, Math.min(1, 2*(e.clientY-b.top)/b.height-1));
-  title.style.setProperty('--title-x', (x*9).toFixed(2)+'px');
-  title.style.setProperty('--title-y', (y*5-8).toFixed(2)+'px');
-  title.style.setProperty('--title-r', (x*1.2).toFixed(2)+'deg');
-  title.dataset.engaged = 'true';
- });
  title.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'touch' || hero.dataset.motion !== 'on') return;
-  clearTimeout(release);
-  title.style.setProperty('--title-y', '-10px');
-  title.dataset.engaged = 'true';
-  release = setTimeout(reset, 580);
+  if (e.pointerType !== 'touch' || pref.matches) return;
+  const glyph = e.target.closest('.title-glyph');
+  if (!glyph) return;
+  clearTimeout(resetTimer);
+  reset();
+  activeGlyph = glyph;
+  glyph.dataset.tapped = 'true';
+  resetTimer = setTimeout(reset, 620);
  });
- title.addEventListener('pointerleave', e => { if(e.pointerType !== 'touch') reset(); });
  title.addEventListener('pointercancel', reset);
- button.addEventListener('click', reset);
 })();
 </script>
 </body></html>
