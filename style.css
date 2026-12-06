@@ -28,3 +28,27 @@ h1{font-size:clamp(47px,6.65vw,99px);font-weight:900;line-height:1.12;letter-spa
 @media(max-width:1040px){.hero-inner{gap:50px;padding-block:80px 67px}.badge{width:min(100%,337px)}.badge::after{inset:-13px -42px}.badge::before{inset:-43px -28px}}
 @media(max-width:810px){h1{font-size:clamp(37px,7.05vw,64px)}.hero-inner{gap:38px;padding-block:58px 52px}.badge{width:min(100%,300px)}.star1{right:-16px}.star2{left:-17px}.art{min-height:155px}.card:not(.feature){grid-template-columns:1fr}.card:not(.feature) .art{height:auto;aspect-ratio:480/242}.card:not(.feature) .card-body{padding:15px 16px 9px}}
 @media(max-width:600px){.navigation{min-height:62px}.nav-github{display:none}.hero-inner{grid-template-columns:minmax(0,1fr);padding-block:43px 46px;gap:41px}h1{font-size:clamp(36px,10.9vw,66px);margin-bottom:17px}.eyebrow{margin-bottom:17px}.lead{font-size:15px}.badge{width:min(83%,330px)}.badge::before{inset:-23px -20px}.badge::after{inset:-10px -34px}.star1{width:20px}.star2{width:9px}.hero-note{font-size:10px}.cards{grid-template-columns:1fr}.card.feature{grid-template-columns:1fr;min-height:0}.feature .art{min-height:0;height:auto;aspect-ratio:480/242}.feature .card-body{padding:19px 17px 10px}.feature h3{font-size:31px}.feature .card-body>p:not(.genre){font-size:14px;margin-bottom:12px}.games{padding-block:52px 58px}.studio-inner{padding-block:47px}.section-head>p{margin-bottom:0}}
+
+/* Float the emblem gently; keep content and touch targets still. */
+.hero-note{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .badge-frame{animation:studio-hover 6.5s ease-in-out infinite;will-change:transform}
+ .star1{animation:studio-spark 5.4s ease-in-out infinite}
+ .star2{animation:studio-spark 6.6s ease-in-out -3s infinite}
+ @keyframes studio-hover{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(-1.8deg)}}
+ @keyframes studio-spark{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-5px);opacity:1}}
+}
+.direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.direction{position:relative;min-height:237px;padding:24px 24px 26px;background:radial-gradient(ellipse at 90% 5%,#2e1c37 0,transparent 72%),#17101e;color:var(--ink);border:1px solid var(--line);border-top:2px solid var(--tone)}
+.direction header{display:flex;justify-content:space-between;align-items:flex-start;color:var(--tone);margin-bottom:28px;gap:16px}
+.direction-number{color:var(--muted);font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.17em}
+.direction h3{font-size:clamp(22px,2.5vw,31px);letter-spacing:-.04em;margin:0 0 11px;line-height:1.2}
+.direction p{margin:0;line-height:1.8;font-size:14px;color:var(--muted);max-width:23em}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .direction{transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease}
+ .direction:hover{transform:translateY(-7px);box-shadow:0 15px 30px #08040d65;border-color:var(--tone)}
+}
+@media(max-width:810px){.direction{padding:19px 17px;min-height:211px}.direction header{margin-bottom:24px}}
+@media(max-width:600px){.direction-grid{grid-template-columns:1fr;gap:12px}.direction{min-height:0}.direction header{margin-bottom:14px}.direction header svg{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.badge-frame,.ornament,.direction{animation:none;transition:none}}
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
