@@ -11,7 +11,7 @@
 <link rel="icon" href="crown.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="sanctuary-detail.webp" media="(min-width:601px)" fetchpriority="high">
 <link rel="preload" as="image" href="sanctuary-detail-mobile.webp" media="(max-width:600px)" fetchpriority="high">
-<link rel="stylesheet" href="style.e0b3c31119.css">
+<link rel="stylesheet" href="style.37523160cd.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -21,7 +21,7 @@
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="intro">
-<div class="sky-motion" aria-hidden="true"><div class="sky-stars"><i style="--x:48%;--y:13%;--lag:-6s;--size:3px"></i><i style="--x:57%;--y:9%;--lag:0s;--size:2px"></i><i style="--x:63%;--y:15%;--lag:-1s;--size:2px"></i><i style="--x:69%;--y:7%;--lag:-2s;--size:3px"></i><i style="--x:74%;--y:20%;--lag:-3s;--size:2px"></i><i style="--x:77%;--y:12%;--lag:-4s;--size:2px"></i><i style="--x:83%;--y:8%;--lag:-5s;--size:3px"></i><i style="--x:87%;--y:24%;--lag:-6s;--size:2px"></i><i style="--x:90%;--y:11%;--lag:0s;--size:2px"></i><i style="--x:93%;--y:29%;--lag:-1s;--size:3px"></i><i style="--x:96%;--y:15%;--lag:-2s;--size:2px"></i><i style="--x:98%;--y:7%;--lag:-3s;--size:2px"></i><i style="--x:69%;--y:26%;--lag:-4s;--size:3px"></i><i style="--x:84%;--y:35%;--lag:-5s;--size:2px"></i></div><div class="sky-haze"></div><div class="sky-lamps"></div></div>
+<div class="sky-motion" aria-hidden="true"><div class="sky-stars"><i style="--x:48%;--y:13%;--lag:-6s;--size:3px"></i><i style="--x:57%;--y:9%;--lag:0s;--size:2px"></i><i style="--x:63%;--y:15%;--lag:-1s;--size:2px"></i><i style="--x:69%;--y:7%;--lag:-2s;--size:3px"></i><i style="--x:74%;--y:20%;--lag:-3s;--size:2px"></i><i style="--x:77%;--y:12%;--lag:-4s;--size:2px"></i><i style="--x:83%;--y:8%;--lag:-5s;--size:3px"></i><i style="--x:87%;--y:24%;--lag:-6s;--size:2px"></i><i style="--x:90%;--y:11%;--lag:0s;--size:2px"></i><i style="--x:93%;--y:29%;--lag:-1s;--size:3px"></i><i style="--x:96%;--y:15%;--lag:-2s;--size:2px"></i><i style="--x:98%;--y:7%;--lag:-3s;--size:2px"></i><i style="--x:69%;--y:26%;--lag:-4s;--size:3px"></i><i style="--x:84%;--y:35%;--lag:-5s;--size:2px"></i></div><div class="sky-haze"></div><div class="sky-lamps"></div><div class="sky-mist-band"></div><div class="sky-comets"><i></i><i></i></div></div>
 <div class="shell hero-inner">
 <div class="pitch">
 <p class="eyebrow"><span></span>独立游戏工作室</p>
@@ -32,7 +32,7 @@
 <svg class="ornament star1" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M12 0h4v10h2v2h10v4H18v2h-2v10h-4V18h-2v-2H0v-4h10v-2h2z"/></svg>
 <svg class="ornament star2" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M12 0h4v10h2v2h10v4H18v2h-2v10h-4V18h-2v-2H0v-4h10v-2h2z"/></svg>
 <div class="badge-frame"><img width="512" height="512" src="taegu-games.png" fetchpriority="high" alt="泰古游戏的像素徽章：戴皇冠的紫色 T，旁边是一只游戏手柄"></div>
-</div></div></div></div><div class="shell hero-note"><span>泰古游戏</span><span>策略 · 角色扮演 · 竞技</span></div></section>
+</div></div></div></div><div class="shell hero-note"><span>泰古游戏</span><span>策略 · 角色扮演 · 竞技</span><button type="button" class="motion-toggle" hidden>播放动效</button></div></section>
 <section class="games shell" id="directions" aria-labelledby="works">
 <div class="section-head"><div><p class="index"><span>01</span> / DESIGN</p><h2 id="works">创作方向</h2></div><p>先讲我们想做什么，作品等准备好再见。</p></div>
 <div class="direction-grid">
@@ -52,4 +52,21 @@
 <section class="studio" id="studio"><div class="shell studio-inner"><div><p class="index"><span>02</span> / STUDIO</p><h2>关于泰古游戏</h2></div><div class="statement"><p>泰古游戏是一个独立游戏工作室。我们喜欢让玩家靠自己的选择玩出不同结果。一个好点子要落到手感里；一个好世界，则要给人留下自己的故事。</p><a href="https://github.com/TaeguV">工作室 GitHub <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="2"/></svg></a></div></div></section>
 </main>
 <footer class="shell footer"><p>© 泰古游戏 <span>TAEGU GAMES</span></p><a href="#top">返回顶部 ↑</a></footer>
+<script>
+(() => {
+ const hero = document.querySelector('.hero');
+ const button = hero.querySelector('.motion-toggle');
+ const pref = matchMedia('(prefers-reduced-motion: reduce)');
+ let manual = null;
+ const sync = () => {
+  const on = manual ?? !pref.matches;
+  hero.dataset.motion = on ? 'on' : 'off';
+  button.textContent = on ? '暂停动效' : '播放动效';
+ };
+ button.addEventListener('click', () => { manual = hero.dataset.motion !== 'on'; sync(); });
+ pref.addEventListener('change', sync);
+ sync();
+ button.hidden = false;
+})();
+</script>
 </body></html>
